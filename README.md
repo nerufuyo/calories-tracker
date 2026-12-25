@@ -1,38 +1,34 @@
-# Calories Tracker Website - Capstone Project Dicoding oleh CSD - 165
+<img src=".github/banner.jpg" alt="Calories Tracker as a nutrition facts label: 0 g framework, 0 g bundler, 0 g server of its own" width="100%">
 
-Lack of maintaining a balance between calories in and out causes many people to suffer from obesity. Based on WHO data, in 2016 there were 1.9 billion adults who were overweight and 650 million of them were obese. Therefore it is important to maintain the amount of calorie consumption. One way to record the number of calories consumed each day. How can recording calorie consumption affect calorie consumption habits? By taking notes, it is possible to evaluate the amount of calorie consumption that may exceed the recommendation. Therefore, we developed the Calories Tracker application with the hope that users can maintain the recommended amount of calorie consumption to avoid obesity. Website Calories Tracker uses the Javascript programming language with the NodeJs framework and Native CSS.
+# Calories Tracker
 
-<img src="caloriestracker.gif">
+**Goal - Food = Remaining.** That line is at the top of every day in the diary, and the rest of the app exists to fill it in.
 
-## Developer
-- Imam Firdaus Dwimeianto F299R4300 | [LinkedIn](https://www.linkedin.com/in/idwimeianto/) 
-- Listyo Adi Pamungkas F152R5106 | [LinkedIn](https://www.linkedin.com/in/listyo-adi-pamungkas-851490205/)
+Try it at [calories-tracker-a6aa0.web.app](https://calories-tracker-a6aa0.web.app).
 
-## Compatibility
-- Latest versions of all modules and components
+<img src="caloriestracker.gif" alt="Calories Tracker walkthrough" width="100%">
 
-## Front-End
-- [HTML](https://www.w3schools.com/html/)
-- [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS?retiredLocale=id)
-- [Javascript](https://www.javascript.com/)
-- [SCSS](https://sass-lang.com/)
+- **Goal.** Calories per day, from a start date to an end date or with no end. The goal page links to the FDA's recommendation if you have no number in mind
+- **Food.** Start typing a name and the USDA FoodData Central API suggests matches. Enter the serving size in grams and it works out the calories. Every item goes under breakfast, lunch, dinner or snack
+- **Remaining.** Per day in the diary, or as a month calendar with the total and goal in each square. The summary splits any date range by meal
 
-## Back-End and Database
-- [NodeJs](https://nodejs.org/en/)
-- [Firebase Authentication](https://firebase.google.com/docs/auth)
-- [Firestore](https://firebase.google.com/docs/firestore)
-- [API](https://fdc.nal.usda.gov/api-guide.html)
+Accounts use email and password, with pages to edit your profile and change the password.
 
-## Library
-- [ESLint](https://eslint.org/)
+## Ingredients
 
-## Resources
-- [Font Awesome](https://fontawesome.com/v5.15/icons)
-- [Freepik](https://www.freepik.com/)
+Plain HTML, SCSS and JavaScript modules, with no framework, no bundler and no server of its own. `public/` holds the landing and login pages. `public/user/` is the app, a hash-routed single page with a presenter and a view per screen. Firebase does the logins and keeps three Firestore collections: `userProfile`, `foodDiaries` and `goals`.
 
-## Deployed Link
-- [Calories Tracker](https://calories-tracker-a6aa0.web.app)
+## Preparation
 
-## Attention
-- If you find bugs, please report the issue.
+With the [Firebase CLI](https://firebase.google.com/docs/cli):
 
+```sh
+firebase emulators:start --only hosting   # http://localhost:5000
+npm install && npm run lint:scripts       # lint with autofix
+```
+
+To cook with your own backend, change the Firebase config in `public/assets/script/globals/config.js`, the project in `.firebaserc` and the USDA key in `public/user/assets/scripts/data/FoodAPI.js`. The Firestore rules are not in this repo.
+
+## Made by
+
+Team CSD-165, as the capstone project for Dicoding's Certified Independent Study program: Imam Firdaus Dwimeianto ([LinkedIn](https://www.linkedin.com/in/idwimeianto/)) and Listyo Adi Pamungkas ([LinkedIn](https://www.linkedin.com/in/listyo-adi-pamungkas-851490205/)). Icons from [Font Awesome](https://fontawesome.com/v5.15/icons), illustrations from [Freepik](https://www.freepik.com/).
